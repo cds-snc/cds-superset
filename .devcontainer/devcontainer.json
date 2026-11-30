@@ -1,6 +1,6 @@
 {
 	"name": "Debian",
-	"image": "mcr.microsoft.com/devcontainers/base:bullseye@sha256:6c9ed5e39f498694fcd2eb2ac4a28eeea16ab0e5f6c44393d692e6cbb2eef08b",
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm@sha256:e2d936ba720b4c6f7c7f92fac3d9875daa1368d3659cad7a178c712ead67f5ca",
 	"containerEnv": {
 		"SHELL": "/bin/zsh"
 	},

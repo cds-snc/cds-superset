@@ -250,6 +250,9 @@ module "superset_ecs" {
   autoscaling_min_capacity = 1
   autoscaling_max_capacity = 2
 
+  ecs_scale_cpu_threshold    = 30
+  ecs_scale_memory_threshold = 30
+
   # Task definition
   container_image                     = "${aws_ecr_repository.superset-image.repository_url}:latest"
   container_command                   = ["/app/docker/docker-bootstrap.sh", "app"]
