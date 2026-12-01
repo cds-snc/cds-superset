@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.33.0](https://github.com/cds-snc/cds-superset/compare/v3.32.1...v3.33.0) (2026-11-30)
+
+
+### Features
+
+* add WAF IP blocklist ([#950](https://github.com/cds-snc/cds-superset/issues/950)) ([e74f96f](https://github.com/cds-snc/cds-superset/commit/e74f96ffe2958ea543995e1628dc795a8b0c74f9))
+
+
+### Bug Fixes
+
+* lower the scaling threshold for Superset ([#960](https://github.com/cds-snc/cds-superset/issues/960)) ([05fabe2](https://github.com/cds-snc/cds-superset/commit/05fabe21c832cdae48ef159985da18e856440b6e))
+* switch to write-only SSM parameters ([#952](https://github.com/cds-snc/cds-superset/issues/952)) ([7061bb7](https://github.com/cds-snc/cds-superset/commit/7061bb75d105da5024f530c6539a19fe2f126053))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#955](https://github.com/cds-snc/cds-superset/issues/955)) ([e874c2c](https://github.com/cds-snc/cds-superset/commit/e874c2c13f6ccbcc133066c20b532782dec0a005))
+* **deps:** lock file maintenance ([#959](https://github.com/cds-snc/cds-superset/issues/959)) ([acfde6d](https://github.com/cds-snc/cds-superset/commit/acfde6d2dd60b0f00d46c8baf1c0a3c293936376))
+* **deps:** update all non-major github action dependencies ([#958](https://github.com/cds-snc/cds-superset/issues/958)) ([fe767a6](https://github.com/cds-snc/cds-superset/commit/fe767a6e424b6a6587b7a0c2cc784e543fdf687b))
+* **deps:** update all patch dependencies ([#957](https://github.com/cds-snc/cds-superset/issues/957)) ([62b184e](https://github.com/cds-snc/cds-superset/commit/62b184e71edf2502b9e09031db910f3e537639c3))
+* **deps:** update dependency authlib to v1.9.8 ([#954](https://github.com/cds-snc/cds-superset/issues/954)) ([02c3270](https://github.com/cds-snc/cds-superset/commit/02c327096e115997eb98760c4d31d377ebc339cc))
+* **deps:** update dependency playwright to v1.65.2 ([#953](https://github.com/cds-snc/cds-superset/issues/953)) ([5643801](https://github.com/cds-snc/cds-superset/commit/5643801e72c3dab3590c6b4952494b28bfbdac87))
+* **deps:** update terraform github.com/cds-snc/terraform-modules to v14 ([#956](https://github.com/cds-snc/cds-superset/issues/956)) ([2aa0274](https://github.com/cds-snc/cds-superset/commit/2aa0274c630f01a1c5dc95abce716a6c239b144a))
+
 ## [3.32.1](https://github.com/cds-snc/cds-superset/compare/v3.32.0...v3.32.1) (2026-11-19)
 
 
