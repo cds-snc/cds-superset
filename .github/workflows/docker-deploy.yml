@@ -22,7 +22,7 @@ on:
 env: 
   AWS_REGION: ca-central-1
   ECS_CLUSTER: superset
-  REGISTRY: ${{ inputs.aws_account_id }}.dkr.ecr.ca-central-1.amazonaws.com/superset
+  REGISTRY_PREFIX: ${{ inputs.aws_account_id }}.dkr.ecr.ca-central-1.amazonaws.com
 
 permissions:
   id-token: write
@@ -32,11 +32,24 @@ jobs:
   docker-deploy:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         service:
-          - superset
-          - celery-worker
-          - celery-beat
+          - name: superset
+            type: ecs
+            image: superset
+          - name: celery-worker
+            type: ecs
+            image: superset
+          - name: celery-beat
+            type: ecs
+            image: superset
+          - name: superset-manage-cache-warmup-tags
+            type: lambda
+            image: superset-manage-cache-warmup-tags
+          - name: superset-test-access-denied
+            type: lambda
+            image: superset-test-access-denied
     steps:
     - name: Audit DNS requests
       uses: cds-snc/dns-proxy-action@db1dcfd7d049041985df926671cae9d356738008 # v1.2.2
@@ -54,41 +67,56 @@ jobs:
         role-session-name: DeployContainer
         aws-region: ${{ env.AWS_REGION }}
 
+    - name: Update Lambda image
+      if: matrix.service.type == 'lambda'
+      env:
+        FUNCTION_NAME: ${{ matrix.service.name }}
+        IMAGE_URI: ${{ env.REGISTRY_PREFIX }}/${{ matrix.service.image }}:${{ inputs.image_tag }}
+      run: |
+        aws lambda update-function-code \
+          --function-name "$FUNCTION_NAME" \
+          --image-uri "$IMAGE_URI" > /dev/null
+        aws lambda wait function-updated-v2 \
+          --function-name "$FUNCTION_NAME"
+
     - name: Update ECS task image
+      if: matrix.service.type == 'ecs'
       id: task-def
       uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7 # v1.9.1
       with:
-        task-definition-family: ${{ matrix.service }}
-        container-name: ${{ matrix.service }}
-        image: ${{ env.REGISTRY }}:${{ inputs.image_tag }}
+        task-definition-family: ${{ matrix.service.name }}
+        container-name: ${{ matrix.service.name }}
+        image: ${{ env.REGISTRY_PREFIX }}/${{ matrix.service.image }}:${{ inputs.image_tag }}
 
     - name: Deploy updated ECS task
+      if: matrix.service.type == 'ecs'
       uses: aws-actions/amazon-ecs-deploy-task-definition@a00d4d57ac0de1a99b39fe469f3d898d38717c2b # v2.6.4
       with:
         task-definition: ${{ steps.task-def.outputs.task-definition }}
-        service: ${{ matrix.service }}
+        service: ${{ matrix.service.name }}
         cluster: ${{ env.ECS_CLUSTER }}
         wait-for-service-stability: true
         propagate-tags: SERVICE
 
     - name: Update SSM parameter for deployed image
+      if: matrix.service.type == 'ecs'
       env:
         IMAGE_TAG: ${{ inputs.image_tag }}
       run: |
         aws ssm put-parameter \
-          --name "/ecs/${{ env.ECS_CLUSTER }}/${{ matrix.service }}/container-image" \
-          --value "${{ env.REGISTRY }}:${IMAGE_TAG}" \
+          --name "/ecs/${{ env.ECS_CLUSTER }}/${{ matrix.service.name }}/container-image" \
+          --value "${{ env.REGISTRY_PREFIX }}/${{ matrix.service.image }}:${IMAGE_TAG}" \
           --type "String" \
           --overwrite
 
     - name: Checkout
-      if: ${{ matrix.service == 'superset' }}
+      if: ${{ matrix.service.name == 'superset' }}
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
 
     - name: Run Superset database upgrade
-      if: ${{ matrix.service == 'superset' }}
+      if: ${{ matrix.service.name == 'superset' }}
       run: |
         .github/workflows/scripts/run-superset-upgrade.sh \
           "${{ env.ECS_CLUSTER }}" \

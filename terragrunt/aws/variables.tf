@@ -188,3 +188,15 @@ variable "upptime_status_header" {
   type        = string
   sensitive   = true
 }
+
+variable "superset_service_user_username" {
+  description = "Superset service account username for scheduled tasks, managed in the SSM console."
+  type        = string
+  sensitive   = true
+}
+
+variable "superset_service_user_password" {
+  description = "Superset service account password for scheduled tasks, managed in the SSM console."
+  type        = string
+  sensitive   = true
+}

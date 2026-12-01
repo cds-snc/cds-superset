@@ -61,7 +61,10 @@ data "aws_iam_policy_document" "docker_push" {
       "ecr:PutImage",
       "ecr:UploadLayerPart",
     ]
-    resources = [aws_ecr_repository.superset-image.arn]
+    resources = concat(
+      [aws_ecr_repository.superset-image.arn],
+      [for repository in aws_ecr_repository.scheduled_tasks : repository.arn],
+    )
   }
 }
 
@@ -81,6 +84,18 @@ resource "aws_iam_policy" "docker_deploy" {
 
 #trivy:ignore:AVD-AWS-0342
 data "aws_iam_policy_document" "docker_deploy" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "lambda:GetFunction",
+      "lambda:UpdateFunctionCode",
+    ]
+    resources = [
+      for name in keys(local.scheduled_tasks) :
+      "arn:aws:lambda:${var.region}:${var.account_id}:function:${name}"
+    ]
+  }
+
   statement {
     effect = "Allow"
     actions = [

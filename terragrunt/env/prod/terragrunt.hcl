@@ -7,17 +7,19 @@ include {
 }
 
 inputs = {
-  google_oauth_client_id      = "MANAGED_IN_CONSOLE"
-  google_oauth_client_secret  = "MANAGED_IN_CONSOLE"
-  zitadel_oauth_client_id     = "MANAGED_IN_CONSOLE"
-  zitadel_oauth_client_secret = "MANAGED_IN_CONSOLE"
-  guest_token_jwt_secret      = "MANAGED_IN_CONSOLE"
-  slack_api_token             = "MANAGED_IN_CONSOLE"
-  smtp_password               = "MANAGED_IN_CONSOLE"
-  smtp_user                   = "MANAGED_IN_CONSOLE"
-  superset_database_username  = "MANAGED_IN_CONSOLE"
-  superset_database_password  = "MANAGED_IN_CONSOLE"
-  superset_secret_key         = "MANAGED_IN_CONSOLE"
+  google_oauth_client_id         = "MANAGED_IN_CONSOLE"
+  google_oauth_client_secret     = "MANAGED_IN_CONSOLE"
+  zitadel_oauth_client_id        = "MANAGED_IN_CONSOLE"
+  zitadel_oauth_client_secret    = "MANAGED_IN_CONSOLE"
+  guest_token_jwt_secret         = "MANAGED_IN_CONSOLE"
+  slack_api_token                = "MANAGED_IN_CONSOLE"
+  smtp_password                  = "MANAGED_IN_CONSOLE"
+  smtp_user                      = "MANAGED_IN_CONSOLE"
+  superset_database_username     = "MANAGED_IN_CONSOLE"
+  superset_database_password     = "MANAGED_IN_CONSOLE"
+  superset_secret_key            = "MANAGED_IN_CONSOLE"
+  superset_service_user_username = "MANAGED_IN_CONSOLE"
+  superset_service_user_password = "MANAGED_IN_CONSOLE"
 
   data_lake_account_access = [
     {

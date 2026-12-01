@@ -12,6 +12,12 @@ permissions: {}
 jobs:
   docker-hadolint:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dockerfile:
+          - docker/Dockerfile
+          - docker/manage-cache-warmup-tags/Dockerfile
+          - docker/test-access-denied/Dockerfile
     permissions:
       contents: read # for actions/checkout to fetch code
       security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
@@ -36,7 +42,7 @@ jobs:
         id: hadolint
         uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
         with:
-          dockerfile: ./docker/Dockerfile
+          dockerfile: ${{ matrix.dockerfile }}
           format: sarif
           output-file: hadolint-results.sarif
           no-fail: true
@@ -45,6 +51,7 @@ jobs:
         uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: hadolint-results.sarif
+          category: hadolint-${{ matrix.dockerfile }}
           wait-for-processing: true
 
   python-validate:
@@ -73,6 +80,16 @@ jobs:
 
   docker-build:
     runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - name: superset
+            dockerfile: Dockerfile
+          - name: superset-manage-cache-warmup-tags
+            dockerfile: manage-cache-warmup-tags/Dockerfile
+          - name: superset-test-access-denied
+            dockerfile: test-access-denied/Dockerfile
     permissions:
       contents: read
     steps: 
@@ -94,7 +111,8 @@ jobs:
       - name: Build Docker image
         run: |
           docker build \
+            --provenance=${{ matrix.image.name == 'superset' }} \
             --platform linux/arm64 \
-            --file ./docker/Dockerfile \
-            --tag ${{ github.repository }}:${{ github.sha }} \
+            --file ./docker/${{ matrix.image.dockerfile }} \
+            --tag ${{ matrix.image.name }}:test \
             ./docker

@@ -49,3 +49,21 @@ resource "aws_ecr_pull_through_cache_rule" "public" {
   ecr_repository_prefix = "ecr-public"
   upstream_registry_url = "public.ecr.aws"
 }
+
+resource "aws_ecr_repository" "scheduled_tasks" {
+  for_each = local.scheduled_tasks
+
+  name                 = each.key
+  image_tag_mutability = "MUTABLE"
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+  tags = local.core_tags
+}
+
+resource "aws_ecr_lifecycle_policy" "scheduled_tasks" {
+  for_each = local.scheduled_tasks
+
+  repository = aws_ecr_repository.scheduled_tasks[each.key].name
+  policy     = aws_ecr_lifecycle_policy.superset-image.policy
+}
