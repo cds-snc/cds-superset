@@ -128,18 +128,6 @@ variable "security_txt_content" {
   type        = string
 }
 
-variable "sentinel_workspace_id" {
-  description = "Workspace ID for Sentinel Forwarder."
-  type        = string
-  sensitive   = true
-}
-
-variable "sentinel_workspace_key" {
-  description = "Workspace key for Sentinel Forwarder."
-  type        = string
-  sensitive   = true
-}
-
 variable "smtp_password" {
   description = "The SMTP password for sending emails."
   type        = string

@@ -281,11 +281,6 @@ module "sentinel_forwarder" {
   function_name = "sentinel-forwarder"
   layer_arn     = "arn:aws:lambda:ca-central-1:283582579564:layer:aws-sentinel-connector-layer:273"
 
-  # Kept for rollback only: the layer ignores these once dce_endpoint and
-  # dcr_config are set.
-  customer_id = var.sentinel_workspace_id
-  shared_key  = var.sentinel_workspace_key
-
   # Logs Ingestion API (v2). No stored secret: the Lambda's role assumes the
   # Sentinel forwarder hub role in Log Archive, which mints the token Entra
   # accepts. See cds-snc/sentinel-connectors docs/aws-forwarder-v2-onboarding.md
