@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.1](https://github.com/cds-snc/cds-superset/compare/v3.33.0...v3.33.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* remove secrets from GitHub workflows ([#961](https://github.com/cds-snc/cds-superset/issues/961)) ([8ee96db](https://github.com/cds-snc/cds-superset/commit/8ee96db100804e4e131a6d969c1c0d9e8f16c224))
+
 ## [3.33.0](https://github.com/cds-snc/cds-superset/compare/v3.32.1...v3.33.0) (2026-11-30)
 
 
