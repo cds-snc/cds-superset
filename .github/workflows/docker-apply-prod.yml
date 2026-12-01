@@ -95,7 +95,6 @@ jobs:
       working-directory: ./
       run: |
         docker build \
-        --provenance=${{ matrix.image.name == 'superset' }} \
         --file ./docker/${{ matrix.image.dockerfile }} \
         --tag $REGISTRY:${VERSION} \
         --tag $REGISTRY:latest ./docker \

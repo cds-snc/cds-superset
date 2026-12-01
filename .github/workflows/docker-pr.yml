@@ -111,7 +111,6 @@ jobs:
       - name: Build Docker image
         run: |
           docker build \
-            --provenance=${{ matrix.image.name == 'superset' }} \
             --platform linux/arm64 \
             --file ./docker/${{ matrix.image.dockerfile }} \
             --tag ${{ matrix.image.name }}:test \
