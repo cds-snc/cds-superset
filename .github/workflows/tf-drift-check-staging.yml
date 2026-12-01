@@ -13,20 +13,7 @@ on:
 env:
   AWS_REGION: ca-central-1
   TF_VAR_cloudwatch_alert_slack_webhook: ${{ secrets.STAGING_CLOUDWATCH_ALERT_SLACK_WEBHOOK }}
-  TF_VAR_google_oauth_client_id: ${{ secrets.STAGING_GOOGLE_OAUTH_CLIENT_ID }}
-  TF_VAR_google_oauth_client_secret: ${{ secrets.STAGING_GOOGLE_OAUTH_CLIENT_SECRET }}
-  TF_VAR_zitadel_oauth_client_id: ${{ secrets.STAGING_ZITADEL_OAUTH_CLIENT_ID }}
-  TF_VAR_zitadel_oauth_client_secret: ${{ secrets.STAGING_ZITADEL_OAUTH_CLIENT_SECRET }}
-  TF_VAR_guest_token_jwt_secret: ${{ secrets.STAGING_GUEST_TOKEN_JWT_SECRET }}
   TF_VAR_security_txt_content: ${{ vars.SECURITY_TXT_CDSSANDBOX_XYZ }}
-  TF_VAR_sentinel_workspace_id: ${{ secrets.LOG_ANALYTICS_WORKSPACE_ID }}
-  TF_VAR_sentinel_workspace_key: ${{ secrets.LOG_ANALYTICS_WORKSPACE_KEY }}
-  TF_VAR_slack_api_token: ${{ secrets.STAGING_SLACK_API_TOKEN }}
-  TF_VAR_smtp_password: ${{ secrets.STAGING_SMTP_PASSWORD }}
-  TF_VAR_smtp_user: ${{ secrets.STAGING_SMTP_USER }}
-  TF_VAR_superset_database_username: ${{ secrets.STAGING_SUPERSET_DATABASE_USERNAME }}
-  TF_VAR_superset_database_password: ${{ secrets.STAGING_SUPERSET_DATABASE_PASSWORD }}
-  TF_VAR_superset_secret_key: ${{ secrets.STAGING_SUPERSET_SECRET_KEY }}
   TF_VAR_upptime_status_header: ${{ secrets.STAGING_UPPTIME_STATUS_HEADER }}
 
 permissions: {}
