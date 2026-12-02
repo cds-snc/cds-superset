@@ -17,7 +17,6 @@ on:
 
 env: 
   AWS_REGION: ca-central-1
-  REGISTRY: ${{ vars.STAGING_AWS_ACCOUNT_ID }}.dkr.ecr.ca-central-1.amazonaws.com/superset
   GITHUB_SHA: ${{ github.sha }}
 
 permissions: {}
@@ -25,6 +24,18 @@ permissions: {}
 jobs:
   docker-push:
     runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - name: superset
+            dockerfile: Dockerfile
+          - name: superset-manage-cache-warmup-tags
+            dockerfile: manage-cache-warmup-tags/Dockerfile
+          - name: superset-test-access-denied
+            dockerfile: test-access-denied/Dockerfile
+    env:
+      REGISTRY: ${{ vars.STAGING_AWS_ACCOUNT_ID }}.dkr.ecr.ca-central-1.amazonaws.com/${{ matrix.image.name }}
     permissions:
       id-token: write
       contents: read
@@ -58,7 +69,7 @@ jobs:
       working-directory: ./
       run: |
         docker build \
-        --file ./docker/Dockerfile \
+        --file ./docker/${{ matrix.image.dockerfile }} \
         --tag $REGISTRY:sha-$GITHUB_SHA \
         --tag $REGISTRY:latest ./docker \
         --platform linux/arm64
