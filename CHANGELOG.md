@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.2](https://github.com/cds-snc/cds-superset/compare/v3.33.1...v3.33.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* convert scheduled tasks to Lambda functions ([#963](https://github.com/cds-snc/cds-superset/issues/963)) ([7cb5338](https://github.com/cds-snc/cds-superset/commit/7cb5338ca69dd7b7f2a9c93b9a47f8d0ce170b38))
+
 ## [3.33.1](https://github.com/cds-snc/cds-superset/compare/v3.33.0...v3.33.1) (2026-12-01)
 
 
