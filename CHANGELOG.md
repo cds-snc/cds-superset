@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.3](https://github.com/cds-snc/cds-superset/compare/v3.33.2...v3.33.3) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* upgrade to post-quantum SSL policy ([#965](https://github.com/cds-snc/cds-superset/issues/965)) ([5a652d3](https://github.com/cds-snc/cds-superset/commit/5a652d3308debc31482342caaa96c96dce78ab0a))
+
 ## [3.33.2](https://github.com/cds-snc/cds-superset/compare/v3.33.1...v3.33.2) (2026-12-02)
 
 
