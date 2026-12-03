@@ -247,8 +247,8 @@ module "superset_ecs" {
   # Scaling
   enable_autoscaling       = true
   desired_count            = 1
-  autoscaling_min_capacity = 1
-  autoscaling_max_capacity = 2
+  autoscaling_min_capacity = var.superset_autoscaling_min_capacity
+  autoscaling_max_capacity = var.superset_autoscaling_max_capacity
 
   ecs_scale_cpu_threshold    = 30
   ecs_scale_memory_threshold = 30
