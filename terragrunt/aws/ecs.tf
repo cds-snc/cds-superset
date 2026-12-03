@@ -246,7 +246,7 @@ module "superset_ecs" {
 
   # Scaling
   enable_autoscaling       = true
-  desired_count            = 1
+  desired_count            = var.superset_desired_count
   autoscaling_min_capacity = var.superset_autoscaling_min_capacity
   autoscaling_max_capacity = var.superset_autoscaling_max_capacity
 

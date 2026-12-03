@@ -187,6 +187,11 @@ variable "superset_database_password" {
   sensitive   = true
 }
 
+variable "superset_desired_count" {
+  description = "The desired number of Superset ECS tasks."
+  type        = number
+}
+
 variable "superset_secret_key" {
   description = "Superset's secret key"
   type        = string
