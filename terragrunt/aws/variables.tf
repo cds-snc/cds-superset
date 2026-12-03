@@ -140,6 +140,16 @@ variable "smtp_user" {
   sensitive   = true
 }
 
+variable "superset_autoscaling_min_capacity" {
+  description = "The minimum number of Superset ECS tasks for autoscaling."
+  type        = number
+}
+
+variable "superset_autoscaling_max_capacity" {
+  description = "The maximum number of Superset ECS tasks for autoscaling."
+  type        = number
+}
+
 variable "superset_cluster_capacity_provider" {
   description = "The capacity provider to use for the ECS cluster."
   type        = string

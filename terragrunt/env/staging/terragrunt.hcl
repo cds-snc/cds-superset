@@ -56,6 +56,8 @@ inputs = {
   ecs_task_celery_beat_cpu      = 512
   ecs_task_celery_beat_memory   = 1024
 
+  superset_autoscaling_min_capacity  = 1
+  superset_autoscaling_max_capacity  = 2
   superset_cluster_capacity_provider = "FARGATE_SPOT"
   superset_database_instance_class   = "db.serverless"
   superset_database_instances_count  = 1
