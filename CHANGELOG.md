@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.33.4](https://github.com/cds-snc/cds-superset/compare/v3.33.3...v3.33.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* add Superset desired count and upgrade cert key algorithm ([#969](https://github.com/cds-snc/cds-superset/issues/969)) ([0609798](https://github.com/cds-snc/cds-superset/commit/06097983ea2b228f4ba042b55c5aa9b29cceaafa))
+
+
+### Miscellaneous Chores
+
+* scale up prod ECS tasks ([#967](https://github.com/cds-snc/cds-superset/issues/967)) ([401f079](https://github.com/cds-snc/cds-superset/commit/401f07918374f4d88cfe2c8fc684419938406637))
+
 ## [3.33.3](https://github.com/cds-snc/cds-superset/compare/v3.33.2...v3.33.3) (2026-12-03)
 
 
