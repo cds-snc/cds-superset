@@ -2,6 +2,7 @@ resource "aws_acm_certificate" "superset" {
   domain_name               = var.domain
   subject_alternative_names = ["*.${var.domain}"]
   validation_method         = "DNS"
+  key_algorithm             = "EC_secp384r1"
 
   tags = local.common_tags
 
