@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.5](https://github.com/cds-snc/cds-superset/compare/v3.33.4...v3.33.5) (2026-12-07)
+
+
+### Miscellaneous Chores
+
+* **deps:** update all non-major github action dependencies ([#970](https://github.com/cds-snc/cds-superset/issues/970)) ([6e01088](https://github.com/cds-snc/cds-superset/commit/6e010887f2acba1c240d60b9d72856c135691ad8))
+
 ## [3.33.4](https://github.com/cds-snc/cds-superset/compare/v3.33.3...v3.33.4) (2026-12-04)
 
 
