@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.6](https://github.com/cds-snc/cds-superset/compare/v3.33.5...v3.33.6) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* pin Terraform AWS provider verison ([#972](https://github.com/cds-snc/cds-superset/issues/972)) ([15c9d02](https://github.com/cds-snc/cds-superset/commit/15c9d02ad5c7281d4c97a16fbcfe234c9ce4bb74))
+
 ## [3.33.5](https://github.com/cds-snc/cds-superset/compare/v3.33.4...v3.33.5) (2026-12-07)
 
 
