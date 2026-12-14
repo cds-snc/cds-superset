@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.33.6](https://github.com/cds-snc/cds-superset/compare/v3.33.5...v3.33.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* only allow user registration is using OAuth ([#977](https://github.com/cds-snc/cds-superset/issues/977)) ([effd781](https://github.com/cds-snc/cds-superset/commit/effd781c713968ebf2dfd484141601a914b5bf7f))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all minor dependencies ([#976](https://github.com/cds-snc/cds-superset/issues/976)) ([9e3fef2](https://github.com/cds-snc/cds-superset/commit/9e3fef222f9ebb9de14ddb0ce2d15f84167dfe59))
+* **deps:** update all non-major github action dependencies ([#975](https://github.com/cds-snc/cds-superset/issues/975)) ([b1f4f97](https://github.com/cds-snc/cds-superset/commit/b1f4f974207e268cbb8e1500d4da1554a06199e8))
+* **deps:** update all patch dependencies ([#974](https://github.com/cds-snc/cds-superset/issues/974)) ([6722244](https://github.com/cds-snc/cds-superset/commit/6722244e314ace64ba0ab941794dae4d66cc304b))
+* pin Terraform AWS provider verison ([#972](https://github.com/cds-snc/cds-superset/issues/972)) ([15c9d02](https://github.com/cds-snc/cds-superset/commit/15c9d02ad5c7281d4c97a16fbcfe234c9ce4bb74))
+
 ## [3.33.5](https://github.com/cds-snc/cds-superset/compare/v3.33.4...v3.33.5) (2026-12-07)
 
 
