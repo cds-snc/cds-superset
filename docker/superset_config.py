@@ -188,7 +188,12 @@ ZITADEL_OAUTH_LOGIN = (
 )
 
 AUTH_TYPE = AUTH_OAUTH if GOOGLE_OAUTH_LOGIN or ZITADEL_OAUTH_LOGIN else AUTH_DB
-AUTH_USER_REGISTRATION = True
+AUTH_USER_REGISTRATION = AUTH_TYPE == AUTH_OAUTH
+if AUTH_TYPE == AUTH_DB:
+    logger.warning(
+        "No OAuth provider fully configured: using AUTH_DB with "
+        "self-registration disabled"
+    )
 AUTH_USER_REGISTRATION_ROLE = "ReadOnly"
 ENABLE_PROXY_FIX = True
 CUSTOM_SECURITY_MANAGER = SsoSecurityManager
