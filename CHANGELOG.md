@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.33.7](https://github.com/cds-snc/cds-superset/compare/v3.33.6...v3.33.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* Worst test in suite ([#978](https://github.com/cds-snc/cds-superset/issues/978)) ([ed8f814](https://github.com/cds-snc/cds-superset/commit/ed8f814ea791dbafe7a27351bd256ced76a94845))
+
 ## [3.33.6](https://github.com/cds-snc/cds-superset/compare/v3.33.5...v3.33.6) (2026-12-14)
 
 
