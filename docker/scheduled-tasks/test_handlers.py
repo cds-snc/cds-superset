@@ -68,64 +68,71 @@ class HandlerTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Failed to authenticate"):
             app.handler({}, None)
 
+    def assert_logged_in_with_configured_credentials(self, session):
+        login = session.post.call_args_list[0]
+        self.assertEqual(
+            login.args, ("https://superset.example/api/v1/security/login",)
+        )
+        self.assertEqual(login.kwargs["json"]["username"], "service-user")
+        self.assertEqual(login.kwargs["json"]["password"], "secret")
+
+    @unittest.skipUnless(hasattr(app, "process_dashboard"), "cache-warmup image only")
     @patch.object(app, "load_configuration", return_value=CONFIGURATION)
-    @patch.object(app.requests, "get")
     @patch.object(app.requests, "Session")
-    def test_successful_invocation(
-        self, session_factory, anonymous_get, load_configuration
+    def test_untagged_published_dashboard_is_tagged(
+        self, session_factory, load_configuration
     ):
         session = session_factory.return_value.__enter__.return_value
         session.post.return_value.json.return_value = {"access_token": "token"}
         session.post.return_value.status_code = 201
-        session.get.side_effect = (
-            [
-                Mock(json=Mock(return_value={"result": "csrf"})),
-                Mock(
-                    json=Mock(
-                        return_value={
-                            "count": 1,
-                            "result": [
-                                {"id": 42, "slug": "example", "published": True}
-                            ],
-                        }
-                    )
-                ),
-                Mock(json=Mock(return_value={"result": {"tags": []}})),
-            ]
-            if hasattr(app, "process_dashboard")
-            else [
-                Mock(
-                    json=Mock(
-                        return_value={
-                            "count": 1,
-                            "result": [{"id": 42, "slug": "example"}],
-                        }
-                    )
+        session.get.side_effect = [
+            Mock(json=Mock(return_value={"result": "csrf"})),
+            Mock(
+                json=Mock(
+                    return_value={"count": 1, "result": [{"id": 42, "published": True}]}
                 )
-            ]
+            ),
+            Mock(json=Mock(return_value={"result": {"tags": []}})),
+        ]
+
+        app.handler({}, None)
+
+        load_configuration.assert_called_once_with()
+        self.assert_logged_in_with_configured_credentials(session)
+        self.assertEqual(session.post.call_count, 2)
+        add_tag = session.post.call_args_list[1]
+        self.assertEqual(add_tag.args, ("https://superset.example/api/v1/tag/3/42",))
+        self.assertEqual(add_tag.kwargs["headers"]["X-CSRFToken"], "csrf")
+        self.assertEqual(
+            add_tag.kwargs["json"], {"properties": {"tags": ["cache-warmup"]}}
         )
+
+    @unittest.skipUnless(
+        hasattr(app, "test_dashboard_access"), "access-denied image only"
+    )
+    @patch.object(app, "load_configuration", return_value=CONFIGURATION)
+    @patch.object(app.requests, "get")
+    @patch.object(app.requests, "Session")
+    def test_denied_dashboard_passes_invocation(
+        self, session_factory, anonymous_get, load_configuration
+    ):
+        session = session_factory.return_value.__enter__.return_value
+        session.post.return_value.json.return_value = {"access_token": "token"}
+        session.get.return_value.json.return_value = {
+            "count": 1,
+            "result": [{"id": 42, "slug": "example"}],
+        }
         anonymous_get.return_value.status_code = 403
 
         app.handler({}, None)
 
         load_configuration.assert_called_once_with()
-        self.assertEqual(
-            session.post.call_args_list[0].kwargs["json"]["username"], "service-user"
+        self.assert_logged_in_with_configured_credentials(session)
+        anonymous_get.assert_called_once_with(
+            "https://superset.example/d/example/42/",
+            timeout=10,
+            allow_redirects=False,
         )
-        self.assertEqual(
-            session.post.call_args_list[0].kwargs["json"]["password"], "secret"
-        )
-        if hasattr(app, "process_dashboard"):
-            self.assertEqual(
-                session.post.call_args_list[1].kwargs["json"],
-                {"properties": {"tags": ["cache-warmup"]}},
-            )
-        else:
-            anonymous_get.assert_called_once_with(
-                "https://superset.example/d/example/42/",
-                timeout=10,
-                allow_redirects=False,
-            )
 
     @unittest.skipUnless(hasattr(app, "process_dashboard"), "cache-warmup image only")
     @patch.object(app, "get_dashboard_details")
