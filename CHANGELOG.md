@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.33.7](https://github.com/cds-snc/cds-superset/compare/v3.33.6...v3.33.7) (2026-12-29)
+
+
+### Bug Fixes
+
+* Worst test in suite ([#978](https://github.com/cds-snc/cds-superset/issues/978)) ([ed8f814](https://github.com/cds-snc/cds-superset/commit/ed8f814ea791dbafe7a27351bd256ced76a94845))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all minor dependencies ([#981](https://github.com/cds-snc/cds-superset/issues/981)) ([960d158](https://github.com/cds-snc/cds-superset/commit/960d1582d987c2b4be4c8c52df44a6ea83e0d6d7))
+* **deps:** update all non-major github action dependencies ([#980](https://github.com/cds-snc/cds-superset/issues/980)) ([e2d9f03](https://github.com/cds-snc/cds-superset/commit/e2d9f037ae2cad015ec5bd5a09881caa26cccdbc))
+* **deps:** update all non-major github action dependencies ([#983](https://github.com/cds-snc/cds-superset/issues/983)) ([a80ea82](https://github.com/cds-snc/cds-superset/commit/a80ea8221851ab1c648726fd54cd8ac3734f8a61))
+* **deps:** update dependency playwright to v1.66.1 ([#982](https://github.com/cds-snc/cds-superset/issues/982)) ([9ca4f93](https://github.com/cds-snc/cds-superset/commit/9ca4f932d780a94f37f4045a0a087e8c7366c062))
+
 ## [3.33.6](https://github.com/cds-snc/cds-superset/compare/v3.33.5...v3.33.6) (2026-12-14)
 
 
